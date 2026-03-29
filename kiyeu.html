@@ -1004,7 +1004,7 @@
 
       .invite-card {
         min-height: calc(100svh - 0.7rem);
-        padding: 2.7rem 1.1rem 1.25rem;
+        padding: 2.55rem 0.95rem 8.4rem;
         border-radius: 24px;
         box-shadow:
           0 0 0 5px rgba(255, 255, 255, 0.58),
@@ -1029,6 +1029,11 @@
           radial-gradient(circle at 50% 54%, transparent 0 49%, rgba(196, 206, 223, 0.38) 49.4%, transparent 50.1%);
       }
 
+      .invite-card > :not(.mobile-flower-trail) {
+        position: relative;
+        z-index: 2;
+      }
+
       .eyebrow,
       .subline,
       .hero-copy,
@@ -1038,64 +1043,64 @@
       }
 
       .eyebrow {
-        margin: 1.55rem 0 0.35rem;
-        font-size: 1rem;
+        margin: 1.45rem 0 0.3rem;
+        font-size: 0.94rem;
         letter-spacing: 0.12em;
-        max-width: calc(100% - 118px);
+        max-width: calc(100% - 110px);
         margin-left: auto;
         margin-right: auto;
       }
 
       .hero-title {
-        font-size: clamp(2.55rem, 12vw, 3.45rem);
-        line-height: 0.9;
-        max-width: calc(100% - 118px);
+        font-size: clamp(2.3rem, 11vw, 3.05rem);
+        line-height: 0.92;
+        max-width: calc(100% - 108px);
         margin-left: auto;
         margin-right: auto;
       }
 
       .subline {
-        margin: 0.2rem 0 0.45rem;
-        font-size: 0.9rem;
+        margin: 0.18rem 0 0.38rem;
+        font-size: 0.84rem;
         font-weight: 600;
-        max-width: calc(100% - 118px);
+        max-width: calc(100% - 104px);
         margin-left: auto;
         margin-right: auto;
       }
 
       .hero-name {
-        margin-bottom: 0.55rem;
+        margin-bottom: 0.45rem;
         font-family: "Great Vibes", cursive;
         font-weight: 400;
-        font-size: clamp(2.3rem, 12vw, 3.3rem);
-        line-height: 1;
-        max-width: calc(100% - 92px);
+        font-size: clamp(2rem, 10.8vw, 2.9rem);
+        line-height: 0.98;
+        max-width: 248px;
         margin-left: auto;
         margin-right: auto;
       }
 
       .date-board {
-        gap: 0.4rem;
-        margin: 0.6rem 0 0.75rem;
+        gap: 0.35rem;
+        margin: 0.5rem 0 0.65rem;
       }
 
       .date-block {
-        padding: 0.52rem 0.2rem;
-        border-radius: 12px;
+        padding: 0.46rem 0.16rem;
+        border-radius: 11px;
       }
 
       .date-block strong {
-        font-size: clamp(1.35rem, 7vw, 1.85rem);
+        font-size: clamp(1.24rem, 6.4vw, 1.7rem);
       }
 
       .date-block span {
-        font-size: 0.8rem;
+        font-size: 0.74rem;
       }
 
       .photo-frame {
-        width: 126px;
-        padding: 0.3rem;
-        border-radius: 28px;
+        width: 114px;
+        padding: 0.24rem;
+        border-radius: 24px;
         background: rgba(255, 252, 248, 0.68);
       }
 
@@ -1104,16 +1109,17 @@
       }
 
       .photo-top {
-        top: 0.05rem;
-        right: -0.35rem;
-        width: 114px;
-        transform: rotate(4deg);
+        top: 0.28rem;
+        right: -0.1rem;
+        width: 98px;
+        transform: rotate(3deg);
       }
 
       .photo-bottom {
-        bottom: 1.2rem;
-        left: -0.25rem;
-        transform: rotate(-4deg);
+        bottom: 0.72rem;
+        left: 0.1rem;
+        width: 112px;
+        transform: rotate(-3deg);
       }
 
       .pixel-sticker,
@@ -1126,22 +1132,22 @@
       .sticker-left {
         display: block;
         top: auto;
-        bottom: 13rem;
+        bottom: 15.2rem;
         left: -0.2rem;
         padding: 0;
         border: 0;
         background: transparent;
         box-shadow: none;
         color: var(--rose);
-        font-size: 1rem;
+        font-size: 0.84rem;
         transform: rotate(-82deg);
       }
 
       .gif-badge {
-        width: 56px;
-        padding: 0.3rem;
+        width: 50px;
+        padding: 0.22rem;
         border-width: 3px;
-        border-radius: 16px;
+        border-radius: 14px;
       }
 
       .gif-badge::before {
@@ -1150,13 +1156,13 @@
       }
 
       .gif-shuttle {
-        top: 11.8rem;
+        top: 11.2rem;
         left: 0.1rem;
       }
 
       .gif-racket {
-        right: 0.2rem;
-        bottom: 9.8rem;
+        right: 0.35rem;
+        bottom: 1rem;
       }
 
       .decor-group {
@@ -1179,40 +1185,41 @@
       .mobile-flower-trail {
         display: flex;
         flex-direction: column;
-        right: 0.65rem;
-        bottom: 1rem;
-        gap: 0.18rem;
+        right: 0.55rem;
+        bottom: 0.7rem;
+        gap: 0.1rem;
+        opacity: 0.9;
       }
 
       .mobile-flower {
-        width: 82px;
-        filter: drop-shadow(8px 8px 0 rgba(212, 193, 198, 0.22));
+        width: 72px;
+        filter: drop-shadow(6px 6px 0 rgba(212, 193, 198, 0.18));
       }
 
       .mobile-flower.top {
-        width: 90px;
-        transform: translateX(6px);
+        width: 80px;
+        transform: translateX(4px);
       }
 
       .mobile-flower.mid {
-        width: 52px;
-        transform: translateX(-8px);
+        width: 44px;
+        transform: translateX(-6px);
       }
 
       .mobile-flower.bottom {
-        width: 86px;
-        transform: translateX(3px);
+        width: 76px;
+        transform: translateX(2px);
       }
 
       .info-grid {
-        gap: 0.45rem;
-        margin-bottom: 0.75rem;
+        gap: 0.35rem;
+        margin-bottom: 0.6rem;
       }
 
       .info-card {
-        gap: 0.5rem;
-        padding: 0.55rem 0.55rem;
-        border-radius: 12px;
+        gap: 0.38rem;
+        padding: 0.45rem 0.4rem;
+        border-radius: 11px;
       }
 
       .info-icon {
@@ -1222,27 +1229,29 @@
 
       .info-card strong,
       .panel strong {
-        font-size: 0.76rem;
+        font-size: 0.68rem;
       }
 
       .info-card p,
       .panel p {
-        font-size: 0.92rem;
-        line-height: 1.2;
+        font-size: 0.82rem;
+        line-height: 1.14;
       }
 
       .hero-copy {
-        max-width: 270px;
-        margin-top: 0.35rem;
-        font-size: 1rem;
-        line-height: 1.08;
+        max-width: 224px;
+        margin-top: 0.2rem;
+        font-size: 0.86rem;
+        line-height: 1.16;
       }
 
       .hero-quote {
-        margin-top: 0.45rem;
+        max-width: 230px;
+        margin: 0.28rem auto 0;
         font-family: "Great Vibes", cursive;
-        font-size: 1.65rem;
+        font-size: 1.24rem;
         font-weight: 400;
+        line-height: 1.04;
       }
 
       .button-row {
@@ -1267,6 +1276,131 @@
 
       .wheel-title {
         font-size: clamp(1.5rem, 8vw, 2rem);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero {
+        min-height: auto;
+        padding: 0.2rem 0.2rem 0.7rem;
+      }
+
+      .invite-card {
+        width: min(100%, 350px);
+        min-height: auto;
+        padding: 2.1rem 0.72rem 8rem;
+      }
+
+      .eyebrow {
+        margin-top: 1.28rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        max-width: calc(100% - 96px);
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 10.2vw, 2.68rem);
+        max-width: calc(100% - 92px);
+      }
+
+      .subline {
+        font-size: 0.76rem;
+        max-width: calc(100% - 90px);
+      }
+
+      .hero-name {
+        font-size: clamp(1.78rem, 9.8vw, 2.55rem);
+        max-width: 220px;
+      }
+
+      .date-board {
+        gap: 0.3rem;
+      }
+
+      .date-block {
+        padding: 0.4rem 0.08rem;
+      }
+
+      .date-block strong {
+        font-size: clamp(1.08rem, 6vw, 1.42rem);
+      }
+
+      .date-block span {
+        font-size: 0.68rem;
+      }
+
+      .photo-frame {
+        width: 104px;
+        padding: 0.2rem;
+        border-radius: 22px;
+      }
+
+      .photo-top {
+        top: 0.34rem;
+        right: -0.05rem;
+        width: 90px;
+      }
+
+      .photo-bottom {
+        width: 106px;
+        left: 0.08rem;
+        bottom: 0.48rem;
+      }
+
+      .sticker-left,
+      .gif-racket {
+        display: none;
+      }
+
+      .gif-badge {
+        width: 46px;
+        padding: 0.18rem;
+      }
+
+      .gif-shuttle {
+        top: 10.9rem;
+        left: 0.18rem;
+      }
+
+      .mobile-flower-trail {
+        right: 0.3rem;
+        bottom: 0.42rem;
+        gap: 0.04rem;
+        opacity: 0.82;
+      }
+
+      .mobile-flower {
+        width: 66px;
+      }
+
+      .mobile-flower.top {
+        width: 74px;
+      }
+
+      .mobile-flower.mid {
+        width: 40px;
+      }
+
+      .mobile-flower.bottom {
+        width: 70px;
+      }
+
+      .info-card strong {
+        font-size: 0.62rem;
+      }
+
+      .info-card p {
+        font-size: 0.78rem;
+      }
+
+      .hero-copy {
+        max-width: 208px;
+        font-size: 0.82rem;
+      }
+
+      .hero-quote {
+        max-width: 214px;
+        font-size: 1.08rem;
       }
     }
   </style>
