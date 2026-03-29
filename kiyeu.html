@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kỉ Yếu 12A5 | Pixel Graduation Party</title>
+  <meta
+    name="description"
+    content="Website kỉ yếu phong cách pixel với tông kem hồng, bố cục ảnh mềm mại, tối ưu điện thoại và máy tính."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    :root {
+      --bg-main: #f5efe6;
+      --bg-soft: #fffdf8;
+      --paper: rgba(255, 252, 246, 0.94);
+      --paper-strong: #fffaf4;
+      --rose: #4c6a9a;
+      --rose-deep: #223f74;
+      --rose-dark: #16305f;
+      --pink-soft: #dce4f0;
+      --peach: #ece4d8;
+      --mint: #7d94b1;
+      --text-main: #304871;
+      --text-soft: #476084;
+      --line: #294780;
+      --white: #ffffff;
+      --shadow: rgba(18, 38, 77, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.92), transparent 28%),
+        linear-gradient(180deg, #fbf8f1 0%, #f5efe5 46%, #eee7db 100%);
+    }
+
+    body.gate-active {
+      overflow: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::before {
+      opacity: 0.16;
+      background-image:
+        linear-gradient(rgba(41, 71, 128, 0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(41, 71, 128, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    body::after {
+      opacity: 0.16;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.8) 0 2px, transparent 2px),
+        radial-gradient(circle at 78% 36%, rgba(255, 255, 255, 0.75) 0 2px, transparent 2px);
+      background-size: 26px 26px, 28px 28px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-shell {
+      position: relative;
+      isolation: isolate;
+      transition: filter 0.55s ease, opacity 0.55s ease;
+    }
+
+    body.gate-active .page-shell {
+      filter: blur(10px);
+      opacity: 0.2;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .wheel-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 30%),
+        linear-gradient(180deg, rgba(250, 246, 239, 0.98), rgba(235, 239, 246, 0.98));
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    body.gate-complete .wheel-gate {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .wheel-panel {
+      width: min(100%, 460px);
+      padding: 1.2rem 1.1rem 1.25rem;
+      border: 4px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 24%),
+        linear-gradient(180deg, rgba(255, 251, 247, 0.98), rgba(244, 240, 234, 0.96));
+      box-shadow:
+        0 0 0 8px rgba(255, 255, 255, 0.5),
+        16px 16px 0 rgba(18, 38, 77, 0.16);
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wheel-panel::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed rgba(41, 71, 128, 0.38);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .wheel-kicker {
+      margin: 0;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+
+    .wheel-title {
+      margin: 0.45rem 0 0.3rem;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: clamp(1.7rem, 5vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--rose-dark);
+    }
+
+    .wheel-copy {
+      margin: 0;
+      color: var(--text-soft);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: min(78vw, 320px);
+      margin: 1.2rem auto 1rem;
+      aspect-ratio: 1;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-bottom: 30px solid var(--rose-deep);
+      filter: drop-shadow(0 4px 0 rgba(18, 38, 77, 0.16));
+      z-index: 3;
+    }
+
+    .wheel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 10px solid rgba(255, 255, 255, 0.94);
+      background:
+        conic-gradient(
+          from -30deg,
+          #d9e2f1 0 60deg,
+          #efe6d8 60deg 120deg,
+          #cdd8eb 120deg 180deg,
+          #b9c9dd 180deg 240deg,
+          #e9e1d4 240deg 300deg,
+          #dbe6f4 300deg 360deg
+        );
+      box-shadow:
+        0 18px 30px rgba(18, 38, 77, 0.14),
+        inset 0 0 0 8px rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+    }
+
+    .wheel::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .wheel-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 86px;
+      height: 86px;
+      transform: translate(-50%, -50%);
+      border: 5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fffaf4, #dce5f3);
+      box-shadow: 0 8px 18px rgba(18, 38, 77, 0.16);
+      display: grid;
+      place-items: center;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--rose-deep);
+      z-index: 2;
+    }
+
+    .wheel-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 36%;
+      text-align: center;
+      transform-origin: center center;
+      z-index: 1;
+    }
+
+    .wheel-label span {
+      display: block;
+      font-family: "Pixelify Sans", sans-serif;
+      color: var(--rose-dark);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+      line-height: 1.2;
+      font-size: 0.62rem;
+    }
+
+    .label-1 { transform: translate(-50%, -50%) rotate(0deg) translateY(-118px); }
+    .label-1 span { transform: rotate(0deg); font-size: 0.56rem; }
+    .label-2 { transform: translate(-50%, -50%) rotate(60deg) translateY(-118px); }
+    .label-2 span { transform: rotate(-60deg); }
+    .label-3 { transform: translate(-50%, -50%) rotate(120deg) translateY(-118px); }
+    .label-3 span { transform: rotate(-120deg); }
+    .label-4 { transform: translate(-50%, -50%) rotate(180deg) translateY(-118px); }
+    .label-4 span { transform: rotate(-180deg); }
+    .label-5 { transform: translate(-50%, -50%) rotate(240deg) translateY(-118px); }
+    .label-5 span { transform: rotate(-240deg); }
+    .label-6 { transform: translate(-50%, -50%) rotate(300deg) translateY(-118px); }
+    .label-6 span { transform: rotate(-300deg); }
+
+    .wheel-button {
+      min-width: 180px;
+      padding: 0.95rem 1rem;
+      border: 3px solid var(--rose-deep);
+      border-radius: 16px;
+      background: var(--rose);
+      box-shadow: 8px 8px 0 rgba(18, 38, 77, 0.18);
+      color: var(--white);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+
+    .wheel-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 12px 12px 0 rgba(18, 38, 77, 0.18);
+    }
+
+    .wheel-button:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .wheel-result {
+      min-height: 62px;
+      margin-top: 1rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 2px solid rgba(41, 71, 128, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .wheel-result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .wheel-result strong {
+      display: block;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--rose-deep);
+      margin-bottom: 0.25rem;
+    }
+
+    .wheel-result span {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .floating-dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: var(--rose);
+      box-shadow: 4px 4px 0 rgba(18, 38, 77, 0.14);
+      opacity: 0.42;
+      z-index: 1;
+    }
+
+    .dot-one {
+      top: 8rem;
+      left: 10%;
+    }
+
+    .dot-two {
+      top: 18rem;
+      right: 12%;
+      background: var(--mint);
+    }
+
+    .dot-three {
+      bottom: 18rem;
+      left: 18%;
+      width: 10px;
+      height: 10px;
+      background: #7c92b8;
+    }
+
+    .top-ribbon {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1rem;
+      background: rgba(255, 250, 244, 0.84);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid rgba(41, 71, 128, 0.36);
+      box-shadow: 0 8px 24px rgba(18, 38, 77, 0.08);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .top-ribbon span {
+      padding: 0.3rem 0.75rem;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 4px 4px 0 rgba(72, 100, 150, 0.14);
+    }
+
+    .hero {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+      min-height: calc(100svh - 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .invite-card {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 700px);
+      padding: 1.55rem 1.45rem 1.65rem;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.88), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(96, 121, 170, 0.22), transparent 24%),
+        linear-gradient(180deg, rgba(255, 251, 247, 0.97), rgba(244, 240, 235, 0.94));
+      border: 4px solid var(--line);
+      border-radius: 28px;
+      box-shadow:
+        0 0 0 8px rgba(255, 255, 255, 0.56),
+        16px 16px 0 var(--shadow);
+      overflow: hidden;
+    }
+
+    .invite-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed rgba(41, 71, 128, 0.34);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .invite-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card-sparkle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--rose);
+      box-shadow: 4px 4px 0 rgba(18, 38, 77, 0.16);
+      transform: rotate(45deg);
+      opacity: 0.55;
+    }
+
+    .spark-a {
+      top: 2rem;
+      left: 2rem;
+    }
+
+    .spark-b {
+      top: 4rem;
+      right: 2rem;
+      background: var(--mint);
+    }
+
+    .spark-c {
+      bottom: 4.6rem;
+      right: 3.6rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.7rem;
+      text-align: center;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .hero-title {
+      margin: 0;
+      text-align: center;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: clamp(2.5rem, 7vw, 4.7rem);
+      line-height: 0.96;
+      letter-spacing: 0.08em;
+      color: var(--rose-deep);
+      text-shadow: 4px 4px 0 rgba(18, 38, 77, 0.14);
+    }
+
+    .subline {
+      margin: 0.6rem 0 0.95rem;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    .hero-name {
+      margin: 0 0 1rem;
+      text-align: center;
+      font-size: clamp(1.35rem, 3.6vw, 2.4rem);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+
+    .date-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 1rem 0 1.1rem;
+    }
+
+    .date-block {
+      padding: 0.78rem 0.5rem;
+      text-align: center;
+      background: var(--paper-strong);
+      border: 3px solid rgba(41, 71, 128, 0.78);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 rgba(18, 38, 77, 0.13);
+    }
+
+    .date-block strong {
+      display: block;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      color: var(--rose-deep);
+    }
+
+    .date-block span {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin: 0 0 1rem;
+    }
+
+    .info-card {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      padding: 0.82rem 0.85rem;
+      border: 2px solid rgba(41, 71, 128, 0.42);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 8px 8px 0 rgba(18, 38, 77, 0.09);
+    }
+
+    .info-icon {
+      width: 16px;
+      height: 16px;
+      margin-top: 0.18rem;
+      border-radius: 4px;
+      background: var(--rose);
+      box-shadow: 3px 3px 0 rgba(18, 38, 77, 0.2);
+      flex: 0 0 auto;
+    }
+
+    .info-card strong,
+    .panel strong {
+      display: block;
+      margin-bottom: 0.18rem;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.92rem;
+      color: var(--rose-deep);
+      letter-spacing: 0.05em;
+    }
+
+    .info-card p,
+    .panel p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .hero-copy {
+      margin: 0.9rem auto 0;
+      max-width: 540px;
+      text-align: center;
+      font-size: 0.98rem;
+      line-height: 1.62;
+      color: var(--text-main);
+    }
+
+    .hero-quote {
+      margin: 0.8rem 0 0;
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+    }
+
+    .pixel-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 156px;
+      padding: 0.9rem 1rem;
+      border: 3px solid var(--rose-deep);
+      border-radius: 15px;
+      background: var(--rose);
+      box-shadow: 8px 8px 0 rgba(18, 38, 77, 0.2);
+      color: var(--white);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.98rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .pixel-button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 11px 11px 0 rgba(18, 38, 77, 0.2);
+    }
+
+    .pixel-button.alt {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--rose-deep);
+    }
+
+    .photo-frame {
+      position: absolute;
+      z-index: 4;
+      width: min(27vw, 210px);
+      padding: 0.45rem;
+      background: rgba(255, 252, 248, 0.84);
+      border: 4px dashed var(--rose);
+      border-radius: 26px;
+      box-shadow: 11px 11px 0 rgba(72, 100, 150, 0.16);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.84);
+      border-radius: 18px;
+    }
+
+    .frame-tag {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.6rem;
+      z-index: 1;
+      padding: 0.25rem 0.55rem;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--rose-deep);
+    }
+
+    .photo-top {
+      top: 2rem;
+      right: 0.6rem;
+      transform: rotate(6deg);
+    }
+
+    .photo-bottom {
+      bottom: 3rem;
+      left: 0.6rem;
+      transform: rotate(-6deg);
+    }
+
+    .pixel-sticker {
+      position: absolute;
+      z-index: 5;
+      padding: 0.36rem 0.7rem;
+      border: 3px solid var(--rose-deep);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 8px 8px 0 rgba(18, 38, 77, 0.14);
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      color: var(--rose-deep);
+      text-transform: uppercase;
+    }
+
+    .sticker-left {
+      top: 60%;
+      left: -0.2rem;
+      transform: rotate(-90deg);
+      transform-origin: left top;
+    }
+
+    .sticker-right {
+      top: 2rem;
+      right: 18%;
+      transform: rotate(-8deg);
+      border-radius: 999px;
+    }
+
+    .gif-badge {
+      position: absolute;
+      z-index: 5;
+      width: clamp(62px, 8vw, 92px);
+      aspect-ratio: 1;
+      padding: 0.45rem;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(238, 242, 249, 0.88));
+      box-shadow: 10px 10px 0 rgba(18, 38, 77, 0.14);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .gif-badge::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 2px dashed rgba(41, 71, 128, 0.34);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .gif-badge img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    .gif-shuttle {
+      top: 7.5rem;
+      left: 4%;
+      transform: rotate(-10deg);
+    }
+
+    .gif-racket {
+      right: 5%;
+      bottom: 7rem;
+      transform: rotate(10deg);
+    }
+
+    .decor-group {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 2;
+      display: grid;
+      justify-items: end;
+      gap: 0.8rem;
+    }
+
+    .flower {
+      position: relative;
+      width: 92px;
+      aspect-ratio: 1;
+      filter: drop-shadow(10px 10px 0 rgba(72, 100, 150, 0.12));
+    }
+
+    .flower::before,
+    .flower::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 48% 52% 60% 40%;
+    }
+
+    .flower::before {
+      background:
+        radial-gradient(circle at 50% 50%, #fff8ef 0 15%, transparent 16%),
+        radial-gradient(circle at 50% 14%, rgba(219, 228, 242, 0.95) 0 24%, transparent 25%),
+        radial-gradient(circle at 16% 48%, rgba(210, 221, 239, 0.95) 0 23%, transparent 24%),
+        radial-gradient(circle at 84% 48%, rgba(219, 228, 242, 0.95) 0 23%, transparent 24%),
+        radial-gradient(circle at 50% 84%, rgba(227, 234, 246, 0.95) 0 23%, transparent 24%);
+    }
+
+    .flower::after {
+      inset: 18%;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(107, 136, 188, 0.82) 0 16%, transparent 17%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.75) 0 4%, transparent 5%);
+    }
+
+    .flower.small {
+      width: 68px;
+      transform: translateX(-18px) rotate(-6deg);
+    }
+
+    .flower.tall {
+      width: 112px;
+      transform: rotate(4deg);
+    }
+
+    .mobile-flower-trail {
+      display: none;
+      position: absolute;
+      right: 0.9rem;
+      bottom: 1.1rem;
+      z-index: 1;
+      align-items: center;
+      gap: 0.38rem;
+      pointer-events: none;
+      opacity: 0.96;
+    }
+
+    .mobile-flower {
+      position: relative;
+      width: 90px;
+      aspect-ratio: 1;
+      filter: drop-shadow(10px 10px 0 rgba(212, 193, 198, 0.26));
+    }
+
+    .mobile-flower::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 19% 24% at 50% 18%, rgba(247, 205, 218, 0.95) 0 99%, transparent 100%),
+        radial-gradient(ellipse 24% 19% at 18% 50%, rgba(248, 211, 222, 0.95) 0 99%, transparent 100%),
+        radial-gradient(ellipse 24% 19% at 82% 50%, rgba(248, 211, 222, 0.95) 0 99%, transparent 100%),
+        radial-gradient(ellipse 19% 24% at 50% 82%, rgba(245, 199, 214, 0.95) 0 99%, transparent 100%);
+    }
+
+    .mobile-flower::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #f2b9c8;
+      box-shadow:
+        0 0 0 4px rgba(255, 252, 246, 0.96),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.66);
+    }
+
+    .mobile-flower.top {
+      width: 98px;
+      transform: translateX(6px);
+    }
+
+    .mobile-flower.mid {
+      width: 58px;
+      transform: translateX(-10px);
+    }
+
+    .mobile-flower.bottom {
+      width: 92px;
+      transform: translateX(4px);
+    }
+
+    .section {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .panel {
+      position: relative;
+      padding: 1.2rem;
+      background: rgba(255, 252, 247, 0.84);
+      border: 3px solid rgba(41, 71, 128, 0.52);
+      border-radius: 22px;
+      box-shadow: 12px 12px 0 rgba(72, 100, 150, 0.16);
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(41, 71, 128, 0.26);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    .quote-card {
+      background:
+        radial-gradient(circle at top left, rgba(112, 136, 183, 0.18), transparent 26%),
+        rgba(255, 252, 247, 0.88);
+    }
+
+    .quote-text {
+      margin: 0.9rem 0 0;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--rose-dark);
+      font-weight: 600;
+    }
+
+    .signature {
+      margin-top: 0.9rem;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      color: var(--rose-deep);
+      text-transform: uppercase;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(70px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .countdown-box {
+      text-align: center;
+      padding: 0.82rem 0.4rem;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid rgba(41, 71, 128, 0.48);
+      border-radius: 18px;
+      box-shadow: 8px 8px 0 rgba(72, 100, 150, 0.14);
+    }
+
+    .countdown-box strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--rose-deep);
+    }
+
+    .countdown-box span {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: 0 1.25rem 3rem;
+      text-align: center;
+    }
+
+    .footer-box {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 1.15rem;
+      border: 3px solid rgba(41, 71, 128, 0.38);
+      border-radius: 22px;
+      background: rgba(255, 252, 247, 0.75);
+      box-shadow: 12px 12px 0 rgba(72, 100, 150, 0.12);
+      color: var(--text-soft);
+      line-height: 1.7;
+      font-size: 0.97rem;
+    }
+
+    .reveal {
+      will-change: transform, opacity;
+    }
+
+    .float-slow {
+      will-change: transform;
+    }
+
+    @media (max-width: 900px) {
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 1.5rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body.gate-active .page-shell {
+        filter: blur(6px);
+      }
+
+      .top-ribbon {
+        display: none;
+      }
+
+      .hero {
+        min-height: 100svh;
+        padding: 0.35rem 0.35rem 1rem;
+        align-items: stretch;
+      }
+
+      .invite-card {
+        min-height: calc(100svh - 0.7rem);
+        padding: 2.7rem 1.1rem 1.25rem;
+        border-radius: 24px;
+        box-shadow:
+          0 0 0 5px rgba(255, 255, 255, 0.58),
+          12px 12px 0 rgba(18, 38, 77, 0.14);
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.92), transparent 26%),
+          linear-gradient(180deg, rgba(255, 252, 248, 0.98), rgba(241, 237, 231, 0.98)),
+          repeating-radial-gradient(circle at center, rgba(72, 100, 150, 0.08) 0 2px, transparent 2px 18px);
+      }
+
+      .invite-card::before {
+        inset: 10px;
+        border-style: solid;
+        border-width: 1.5px;
+        opacity: 0.38;
+      }
+
+      .invite-card::after {
+        opacity: 0.58;
+        background:
+          radial-gradient(circle at 50% 18%, transparent 0 44%, rgba(196, 206, 223, 0.5) 44.4%, transparent 45.1%),
+          radial-gradient(circle at 50% 54%, transparent 0 49%, rgba(196, 206, 223, 0.38) 49.4%, transparent 50.1%);
+      }
+
+      .eyebrow,
+      .subline,
+      .hero-copy,
+      .date-block span,
+      .info-card p {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .eyebrow {
+        margin: 1.55rem 0 0.35rem;
+        font-size: 1rem;
+        letter-spacing: 0.12em;
+        max-width: calc(100% - 118px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-title {
+        font-size: clamp(2.55rem, 12vw, 3.45rem);
+        line-height: 0.9;
+        max-width: calc(100% - 118px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .subline {
+        margin: 0.2rem 0 0.45rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        max-width: calc(100% - 118px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-name {
+        margin-bottom: 0.55rem;
+        font-family: "Great Vibes", cursive;
+        font-weight: 400;
+        font-size: clamp(2.3rem, 12vw, 3.3rem);
+        line-height: 1;
+        max-width: calc(100% - 92px);
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .date-board {
+        gap: 0.4rem;
+        margin: 0.6rem 0 0.75rem;
+      }
+
+      .date-block {
+        padding: 0.52rem 0.2rem;
+        border-radius: 12px;
+      }
+
+      .date-block strong {
+        font-size: clamp(1.35rem, 7vw, 1.85rem);
+      }
+
+      .date-block span {
+        font-size: 0.8rem;
+      }
+
+      .photo-frame {
+        width: 126px;
+        padding: 0.3rem;
+        border-radius: 28px;
+        background: rgba(255, 252, 248, 0.68);
+      }
+
+      .frame-tag {
+        display: none;
+      }
+
+      .photo-top {
+        top: 0.05rem;
+        right: -0.35rem;
+        width: 114px;
+        transform: rotate(4deg);
+      }
+
+      .photo-bottom {
+        bottom: 1.2rem;
+        left: -0.25rem;
+        transform: rotate(-4deg);
+      }
+
+      .pixel-sticker,
+      .sticker-right,
+      .card-sparkle,
+      .floating-dot {
+        display: none;
+      }
+
+      .sticker-left {
+        display: block;
+        top: auto;
+        bottom: 13rem;
+        left: -0.2rem;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--rose);
+        font-size: 1rem;
+        transform: rotate(-82deg);
+      }
+
+      .gif-badge {
+        width: 56px;
+        padding: 0.3rem;
+        border-width: 3px;
+        border-radius: 16px;
+      }
+
+      .gif-badge::before {
+        inset: 5px;
+        border-radius: 8px;
+      }
+
+      .gif-shuttle {
+        top: 11.8rem;
+        left: 0.1rem;
+      }
+
+      .gif-racket {
+        right: 0.2rem;
+        bottom: 9.8rem;
+      }
+
+      .decor-group {
+        display: none;
+      }
+
+      .flower {
+        width: 72px;
+      }
+
+      .flower.small {
+        width: 54px;
+        transform: translateX(-12px) rotate(-6deg);
+      }
+
+      .flower.tall {
+        width: 92px;
+      }
+
+      .mobile-flower-trail {
+        display: flex;
+        flex-direction: column;
+        right: 0.65rem;
+        bottom: 1rem;
+        gap: 0.18rem;
+      }
+
+      .mobile-flower {
+        width: 82px;
+        filter: drop-shadow(8px 8px 0 rgba(212, 193, 198, 0.22));
+      }
+
+      .mobile-flower.top {
+        width: 90px;
+        transform: translateX(6px);
+      }
+
+      .mobile-flower.mid {
+        width: 52px;
+        transform: translateX(-8px);
+      }
+
+      .mobile-flower.bottom {
+        width: 86px;
+        transform: translateX(3px);
+      }
+
+      .info-grid {
+        gap: 0.45rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .info-card {
+        gap: 0.5rem;
+        padding: 0.55rem 0.55rem;
+        border-radius: 12px;
+      }
+
+      .info-icon {
+        width: 12px;
+        height: 12px;
+      }
+
+      .info-card strong,
+      .panel strong {
+        font-size: 0.76rem;
+      }
+
+      .info-card p,
+      .panel p {
+        font-size: 0.92rem;
+        line-height: 1.2;
+      }
+
+      .hero-copy {
+        max-width: 270px;
+        margin-top: 0.35rem;
+        font-size: 1rem;
+        line-height: 1.08;
+      }
+
+      .hero-quote {
+        margin-top: 0.45rem;
+        font-family: "Great Vibes", cursive;
+        font-size: 1.65rem;
+        font-weight: 400;
+      }
+
+      .button-row {
+        display: none;
+      }
+
+      .section {
+        padding-inline: 0.7rem;
+      }
+
+      .countdown-grid {
+        grid-template-columns: repeat(2, minmax(70px, 1fr));
+      }
+
+      .wheel-panel {
+        padding: 1rem 0.85rem 1.05rem;
+      }
+
+      .wheel-stage {
+        width: min(80vw, 300px);
+      }
+
+      .wheel-title {
+        font-size: clamp(1.5rem, 8vw, 2rem);
+      }
+    }
+  </style>
+</head>
+<body class="gate-active">
+  <div class="wheel-gate" id="wheelGate" aria-live="polite">
+    <div class="wheel-panel">
+      <p class="wheel-kicker">Lucky Spin</p>
+      <h2 class="wheel-title">Vòng quay may mắn</h2>
+      <p class="wheel-copy">Hãy thử vận may của mình nhé.</p>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div class="wheel" id="luckyWheel">
+          <div class="wheel-center">12A5</div>
+          <div class="wheel-label label-1"><span>Người may mắn</span></div>
+          <div class="wheel-label label-2"><span>Trượt mất ròi :)))</span></div>
+          <div class="wheel-label label-3"><span>Gần trúng rồi</span></div>
+          <div class="wheel-label label-4"><span>Quay lại lần nữa nào</span></div>
+          <div class="wheel-label label-5"><span>Chưa tới lượt đâu</span></div>
+          <div class="wheel-label label-6"><span>Đen lắm mới vô đó</span></div>
+        </div>
+      </div>
+
+      <button class="wheel-button" id="spinButton" type="button">Quay ngay</button>
+
+      <div class="wheel-result" id="wheelResult">
+        <strong>Chúc mừng bạn đã chính là người may mắn</strong>
+        <span>Thiệp kỉ yếu đang mở ra...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <div class="floating-dot dot-one float-slow" aria-hidden="true"></div>
+    <div class="floating-dot dot-two float-slow" aria-hidden="true"></div>
+    <div class="floating-dot dot-three float-slow" aria-hidden="true"></div>
+
+    <div class="top-ribbon">
+      <span> Graduation Pixel Yearbook</span>
+      <span>12A5 Graduation Party</span>
+      <span>Phung Duc Dat</span>
+    </div>
+
+    <main>
+      <section class="hero">
+        <!-- Thay 1.jpg bằng ảnh góc trên -->
+        <figure class="photo-frame photo-top reveal">
+          <span class="frame-tag">Photo 01</span>
+          <img src="avt.jpg" alt="Ảnh chân dung trang trí góc trên">
+        </figure>
+
+        <!-- Thay 2.jpg bằng ảnh góc dưới -->
+        <figure class="photo-frame photo-bottom reveal">
+          <span class="frame-tag">Photo 02</span>
+          <img src="avt2.jpg" alt="Ảnh chân dung trang trí góc dưới">
+        </figure>
+
+        <div class="pixel-sticker sticker-left reveal">Hello best friend :333</div>
+        <div class="pixel-sticker sticker-right reveal">12A5</div>
+
+        <!-- Thay file GIF nếu bạn muốn dùng asset riêng -->
+        <div class="gif-badge gif-shuttle reveal" aria-hidden="true">
+          <img src="./shuttlecock-pixel.gif" alt="Quả cầu lông pixel động">
+        </div>
+
+        <!-- Thay file GIF nếu bạn muốn dùng asset riêng -->
+        <div class="gif-badge gif-racket reveal" aria-hidden="true">
+          <img src="./racket-pixel.gif" alt="Vợt cầu lông pixel động">
+        </div>
+
+        <div class="decor-group" aria-hidden="true">
+          <div class="flower tall float-slow"></div>
+          <div class="flower small float-slow"></div>
+          <div class="flower float-slow"></div>
+        </div>
+
+        <article class="invite-card reveal">
+          <span class="card-sparkle spark-a" aria-hidden="true"></span>
+          <span class="card-sparkle spark-b" aria-hidden="true"></span>
+          <span class="card-sparkle spark-c" aria-hidden="true"></span>
+
+          <p class="eyebrow">Please join us for a</p>
+          <h1 class="hero-title">GRADUATION PARTY</h1>
+          <p class="subline">Pixel version of our sweetest school memory</p>
+          <p class="hero-name">Phùng Đức Đạt</p>
+
+          <div class="date-board">
+            <div class="date-block">
+              <strong>04</strong>
+              <span>Tháng</span>
+            </div>
+            <div class="date-block">
+              <strong>12</strong>
+              <span>Ngày</span>
+            </div>
+            <div class="date-block">
+              <strong>2026</strong>
+              <span>Năm</span>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <span class="info-icon" aria-hidden="true"></span>
+              <div>
+                <strong>Trường học</strong>
+                <p>THPT Nguyễn Du - Thanh Oai</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon" aria-hidden="true"></span>
+              <div>
+                <strong>Khung giờ</strong>
+                <p>10:30 - 12:00</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-copy">
+            Đây là nơi mình muốn lưu giữ những khoảnh khắc đẹp nhất của thời thanh xuân.
+            Thật hạnh phúc khi những bức ảnh thanh xuân của mình có sự góp mặt của bạn.
+          </p>
+          <p class="hero-quote">Thanh xuân đẹp nhất khi chúng ta còn ở cùng một khung hình.</p>
+
+          <div class="mobile-flower-trail" aria-hidden="true">
+            <div class="mobile-flower top float-slow"></div>
+            <div class="mobile-flower mid float-slow"></div>
+            <div class="mobile-flower bottom float-slow"></div>
+          </div>
+
+          <div class="button-row">
+            <a class="pixel-button" href="#countdown">Đếm ngược</a>
+            <a class="pixel-button alt" href="#message">Lời mời</a>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="message">
+        <div class="panel-grid">
+          <article class="panel reveal">
+            <strong>Đếm ngược đến ngày gặp nhau</strong>
+            <p>Một góc nhỏ để nhắc rằng ngày chụp thật nhiều ảnh đẹp và cười thật tươi đang đến rất gần.</p>
+
+            <div class="countdown-grid" id="countdown">
+              <div class="countdown-box">
+                <strong data-unit="days">00</strong>
+                <span>Ngày</span>
+              </div>
+              <div class="countdown-box">
+                <strong data-unit="hours">00</strong>
+                <span>Giờ</span>
+              </div>
+              <div class="countdown-box">
+                <strong data-unit="minutes">00</strong>
+                <span>Phút</span>
+              </div>
+              <div class="countdown-box">
+                <strong data-unit="seconds">00</strong>
+                <span>Giây</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel quote-card reveal">
+            <strong>Lời mời</strong>
+            <p class="quote-text">
+              Mình rất mong bạn sẽ có mặt trong ngày hôm đó để cùng lưu lại những bức ảnh đẹp nhất của tuổi học trò.
+              Chỉ cần chúng ta cùng cười thật tươi, mọi khoảnh khắc đều sẽ trở thành kỉ niệm đáng giá.
+            </p>
+            <p class="signature">Hẹn gặp bạn tại sân trường</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-box reveal">
+        12A5 Graduation Party | Mỗi khung hình là một mảnh ghép của thanh xuân,
+        mỗi lần nhìn lại là một lần nhớ về nhau thật dịu dàng.
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script>
+    // Doi moc thoi gian nay neu ban muon chuyen sang ngay chup ki yeu cua minh.
+    const countdownTarget = new Date("2026-04-12T09:30:00+07:00");
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+    const wheelGate = document.getElementById("wheelGate");
+    const luckyWheel = document.getElementById("luckyWheel");
+    const spinButton = document.getElementById("spinButton");
+    const wheelResult = document.getElementById("wheelResult");
+    const countdownUnits = {
+      days: document.querySelector('[data-unit="days"]'),
+      hours: document.querySelector('[data-unit="hours"]'),
+      minutes: document.querySelector('[data-unit="minutes"]'),
+      seconds: document.querySelector('[data-unit="seconds"]')
+    };
+    let pageAnimationsStarted = false;
+    let wheelSpinning = false;
+
+    function updateCountdown() {
+      const now = new Date();
+      const distance = countdownTarget - now;
+
+      if (distance <= 0) {
+        countdownUnits.days.textContent = "00";
+        countdownUnits.hours.textContent = "00";
+        countdownUnits.minutes.textContent = "00";
+        countdownUnits.seconds.textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+      const seconds = Math.floor((distance / 1000) % 60);
+
+      countdownUnits.days.textContent = String(days).padStart(2, "0");
+      countdownUnits.hours.textContent = String(hours).padStart(2, "0");
+      countdownUnits.minutes.textContent = String(minutes).padStart(2, "0");
+      countdownUnits.seconds.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function startPageAnimations() {
+      if (pageAnimationsStarted || !window.gsap) {
+        return;
+      }
+
+      pageAnimationsStarted = true;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const heroTimeline = gsap.timeline({
+        defaults: {
+          duration: 0.85,
+          ease: "power3.out"
+        }
+      });
+
+      heroTimeline
+        .from(".invite-card", { opacity: 0, y: 54, scale: 0.97 })
+        .from(".photo-top", { opacity: 0, x: isMobile ? 18 : 56, rotate: 10 }, "-=0.5")
+        .from(".photo-bottom", { opacity: 0, x: isMobile ? -18 : -56, rotate: -10 }, "-=0.62")
+        .from(".gif-badge", { opacity: 0, scale: 0.75, stagger: 0.1 }, "-=0.42")
+        .from(".pixel-sticker", { opacity: 0, scale: 0.8, stagger: 0.08 }, "-=0.42")
+        .from(".flower", { opacity: 0, y: 16, stagger: 0.08 }, "-=0.35");
+
+      gsap.utils.toArray(".reveal").forEach((element) => {
+        if (element.classList.contains("invite-card")) {
+          return;
+        }
+
+        gsap.from(element, {
+          opacity: 0,
+          y: 38,
+          duration: 0.85,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 84%"
+          }
+        });
+      });
+
+      if (!isMobile) {
+        gsap.to(".float-slow", {
+          y: -12,
+          x: 5,
+          duration: 2.8,
+          ease: "sine.inOut",
+          stagger: 0.18,
+          repeat: -1,
+          yoyo: true
+        });
+
+        gsap.to(".floating-dot", {
+          rotation: 180,
+          duration: 10,
+          ease: "none",
+          stagger: 1.2,
+          repeat: -1
+        });
+      }
+
+      gsap.from(".countdown-box", {
+        scrollTrigger: {
+          trigger: "#countdown",
+          start: "top 88%"
+        },
+        opacity: 0,
+        scale: 0.84,
+        stagger: 0.1,
+        duration: 0.7,
+        ease: "back.out(1.5)"
+      });
+    }
+
+    function revealInvitation() {
+      document.body.classList.remove("gate-active");
+      document.body.classList.add("gate-complete");
+      startPageAnimations();
+
+      if (wheelGate) {
+        setTimeout(() => {
+          wheelGate.remove();
+        }, 600);
+      }
+    }
+
+    function showWinningResult() {
+      if (wheelResult) {
+        wheelResult.classList.add("show");
+      }
+
+      setTimeout(() => {
+        revealInvitation();
+      }, 1700);
+    }
+
+    if (spinButton && luckyWheel) {
+      spinButton.addEventListener("click", () => {
+        if (wheelSpinning) {
+          return;
+        }
+
+        wheelSpinning = true;
+        spinButton.disabled = true;
+        spinButton.textContent = "Đang quay...";
+        wheelResult.classList.remove("show");
+
+        if (window.gsap) {
+          const spinTimeline = gsap.timeline({
+            onComplete: showWinningResult
+          });
+
+          spinTimeline
+            .set(luckyWheel, { rotate: 0 })
+            .to(luckyWheel, {
+              rotate: 360 * 6 + 16,
+              duration: 4.8,
+              ease: "power4.out"
+            })
+            .to(luckyWheel, {
+              rotate: 360 * 6,
+              duration: 0.35,
+              ease: "back.out(2.4)"
+            });
+        } else {
+          luckyWheel.style.transition = "transform 4.9s cubic-bezier(0.12, 0.8, 0.16, 1)";
+          luckyWheel.style.transform = "rotate(2160deg)";
+
+          setTimeout(() => {
+            showWinningResult();
+          }, 4900);
+        }
+      });
+    } else {
+      revealInvitation();
+    }
+  </script>
+</body>
+</html>
